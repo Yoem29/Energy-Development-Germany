@@ -11,6 +11,8 @@ Showcase project analyzing the development of Germany's electricity production b
 - ✅ Exploratory Data Analysis (EDA)
 - ✅ Analysis of all three research questions
 - ✅ Interactive dashboard (Streamlit), deployed on Streamlit Community Cloud
+- 🔜 SQL analysis (planned, see [Planned Extensions](#planned-extensions))
+- 🔜 Machine learning forecast (planned)
 
 ## Motivation
 
@@ -77,6 +79,8 @@ Full analysis and charts: [`notebooks/Analysis.ipynb`](notebooks/Analysis.ipynb)
 
 **Live:** [energy-development-germany.streamlit.app](https://energy-development-germany.streamlit.app/)
 
+> Note: The dashboard is hosted on the free Streamlit Community Cloud. If it hasn't been used for a while, it goes to sleep and needs about 30 seconds to wake up.
+
 The interactive dashboard has three pages:
 
 - **Overview** – key figures of the latest complete year and the development of renewable vs. conventional energy
@@ -90,6 +94,11 @@ Run it locally (from the project folder):
 ```bash
 streamlit run app.py
 ```
+
+## Planned Extensions
+
+- **SQL analysis** – A separate notebook that models the data in a small database (fact table + energy source dimension) and answers questions with SQL: data quality checks, aggregations and joins, and window functions / CTEs (e.g. year-over-year changes and rankings).
+- **Machine learning** – A small, carefully evaluated forecast (e.g. of the renewable share), using a time-based train/test split and comparing the model against a simple baseline. Limitations such as the small dataset (132 months) and structural breaks will be documented.
 
 ## Limitations
 
