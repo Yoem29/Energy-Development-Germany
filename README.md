@@ -11,8 +11,8 @@ Showcase project analyzing the development of Germany's electricity production b
 - ✅ Exploratory Data Analysis (EDA)
 - ✅ Analysis of all three research questions
 - ✅ Interactive dashboard (Streamlit), deployed on Streamlit Community Cloud
-- 🔜 SQL analysis (planned, see [Planned Extensions](#planned-extensions))
-- 🔜 Machine learning forecast (planned)
+- ✅ SQL analysis (DuckDB): all three research questions reproduced and cross-checked
+- 🔜 Machine learning forecast (planned, see [Planned Extensions](#planned-extensions))
 
 ## Motivation
 
@@ -45,7 +45,8 @@ The transition toward renewable energy is a central topic in Germany's energy po
 ├── views/               # Dashboard pages: overview, explorer, key findings
 ├── notebooks/
 │   ├── EDA.ipynb         # Data cleaning walkthrough, API validation and first insights
-│   └── Analysis.ipynb    # In-depth analysis of the research questions
+│   ├── Analysis.ipynb    # In-depth analysis of the research questions
+│   └── SQL-Analysis.ipynb # The research questions reproduced with SQL (DuckDB)
 ├── src/
 │   ├── config.py               # Energy sources, SMARD filter IDs, column names, observation period
 │   ├── fetch_smard_data.py     # Downloads the monthly generation data from the SMARD API
@@ -64,7 +65,8 @@ The transition toward renewable energy is a central topic in Germany's energy po
 1. **Cleaning** – Raw SMARD data (German number format, missing-value placeholders, German column names) is transformed into a consistent, analysis-ready dataset with English column names.
 2. **EDA** – Initial exploration of the cleaned data: data types, value ranges, and first visible patterns (e.g. the nuclear phase-out showing up as a structural break).
 3. **Analysis** – Each research question is examined individually, combining yearly trends with monthly detail where relevant.
-4. **Dashboard** – An interactive Streamlit dashboard to explore the data and the key findings (see below).
+4. **SQL cross-check** – The results of the analysis are reproduced independently with SQL in DuckDB and compared with the analysis notebook (see below).
+5. **Dashboard** – An interactive Streamlit dashboard to explore the data and the key findings (see below).
 
 ## Key Findings
 
@@ -95,9 +97,15 @@ Run it locally (from the project folder):
 streamlit run app.py
 ```
 
+## SQL Analysis
+
+[`notebooks/SQL-Analysis.ipynb`](notebooks/SQL-Analysis.ipynb) loads the cleaned data into an in-memory DuckDB database and answers the three research questions again with SQL. All calculations are done in SQL; pandas is only used to display the results.
+
+- **Techniques:** views, CTEs, aggregations with `GROUP BY` and `FILTER`, `UNPIVOT` into a long format, and joins
+- **Result:** All key figures of the analysis notebook were reproduced. The cross-check revealed one rounding mismatch in the analysis notebook (coal increase 2021→2022: 16.37 instead of 16.3 TWh, caused by rounding before summing), which is documented in the SQL notebook.
+
 ## Planned Extensions
 
-- **SQL analysis** – A separate notebook that models the data in a small database (fact table + energy source dimension) and answers questions with SQL: data quality checks, aggregations and joins, and window functions / CTEs (e.g. year-over-year changes and rankings).
 - **Machine learning** – A small, carefully evaluated forecast (e.g. of the renewable share), using a time-based train/test split and comparing the model against a simple baseline. Limitations such as the small dataset (132 months) and structural breaks will be documented.
 
 ## Limitations
@@ -113,11 +121,12 @@ streamlit run app.py
 - Python (pandas, matplotlib, requests)
 - SMARD REST API
 - Jupyter Notebooks
+- SQL (DuckDB)
 - Streamlit & Plotly (dashboard)
 
 ## AI Assistance
 
-Parts of the code in this project were developed with [Claude Code](https://claude.com/claude-code), an AI coding assistant. Data selection, research questions, interpretation of results and conclusions are my own. AI-assisted commits are marked with a `Co-Authored-By: Claude` line in the git history.
+Parts of the code in this project were developed with [Claude Code](https://claude.com/claude-code), an AI coding assistant. Data selection, research questions, interpretation of results and conclusions are my own. In the SQL notebook, the queries are my own; Claude Code provided concept hints and reviews. AI-assisted commits are marked with a `Co-Authored-By: Claude` line in the git history.
 
 ## Setup
 
