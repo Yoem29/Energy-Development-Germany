@@ -32,6 +32,7 @@ Notebooks live in `notebooks/` and use relative paths (`../data/...`, `sys.path.
 3. `src/clean_smard_data.py::clean_smard_export()` cleans the manual csv export (`data/raw/Realisierte_Erzeugung_..._Monat.csv`, kept unmodified as reference): `;` separator, German number format, `"-"` as NaN, strips `Berechnete Auflösungen`, translates German column names via `EXPORT_TRANSLATION` (unknown columns print a warning). Both cleaners share `add_derived_columns()` (`[TWh]` copies, `Year`, `Month`) and produce identical output.
 4. `notebooks/EDA.ipynb` walks through the manual export and, in section 3, validates the API data against it (difference is 0 for 2015–2025).
 5. `notebooks/Analysis.ipynb` reads the processed CSV via `src/load_processed_data.py::load_data()`, which restores `Month` as an ordered categorical (CSV round-trips lose the ordering, so plots would otherwise sort months alphabetically).
+6. `notebooks/SQL-Analysis.ipynb` loads the processed CSV into an in-memory DuckDB database and reproduces the analysis with SQL (views, CTEs, `UNPIVOT`, `FILTER`, joins); pandas is only used to display results. The owner writes the SQL there themselves: give concept hints and reviews, not finished queries, unless asked.
 
 ## Dashboard
 

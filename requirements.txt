@@ -4,3 +4,4 @@ requests>=2.31
 jupyter>=1.0
 streamlit>=1.45
 plotly>=5.20
+duckdb>=1.0
